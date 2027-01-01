@@ -743,7 +743,7 @@ class SaturnConnection:
                 pod_summary = self._get_pod_runtime_summary(pod_name, resource_id=resource_id)
                 if is_live(pod_summary) and has_logs(pod_summary):
                     return format_logs(pod_summary, all_containers=all_containers)
-                else:
+                elif pod_summary is not None:
                     if all_containers:
                         for container in pod_summary["init_container_summaries"] + pod_summary["container_summaries"]:
                             container_name = container["name"]
